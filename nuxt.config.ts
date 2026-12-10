@@ -1,16 +1,30 @@
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
+
   devtools: { enabled: true },
+
   experimental: {
     appManifest: false
   },
+
+  vite: {
+    server: {
+      allowedHosts: [
+        "lagamberra.xyz",
+        "creators.lagamberra.xyz"
+      ]
+    }
+  },
+
   runtimeConfig: {
     brevoApiKey: process.env.BREVO_API_KEY,
     mailFromEmail: process.env.MAIL_FROM_EMAIL,
     mailFromName: process.env.MAIL_FROM_NAME,
     mailTo: process.env.MAIL_TO
   },
+
   modules: ["@nuxtjs/tailwindcss"],
+
   app: {
     head: {
       htmlAttrs: {
