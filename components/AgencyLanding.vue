@@ -96,7 +96,7 @@ onMounted(() => {
       <section id="inicio" class="hero" data-enter aria-labelledby="agency-headline">
         <div class="wrap">
           <div class="hero-text">
-            <h1 id="agency-headline" data-enter-whole><span>Que te vean.</span> <span>Que te elijan.</span></h1>
+            <h1 id="agency-headline" data-enter-whole><Está es la manera más gamberra de hacer las cosas.</h1>
             <a href="mailto:hola@lagamberra.xyz" class="btn agency-button">Cuéntanos tu proyecto</a>
           </div>
         </div>
