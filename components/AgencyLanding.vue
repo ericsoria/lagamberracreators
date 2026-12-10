@@ -29,19 +29,19 @@ const serviceGroups = [
         title: 'Creación y gestión de comunidades',
         detail: 'Creamos comunidades alrededor de intereses compartidos y cuidamos de quienes las forman. Así nació Slowclub, la comunidad de wellness que creamos desde lagamberra.',
         links: [
-          { label: 'Conoce Slowclub', href: 'https://joinslowclub.com/' },
-          { label: 'Instagram · @weareslowclub', href: 'https://www.instagram.com/weareslowclub' }
+          { label: 'Conoce Slowclub', href: 'https://joinslowclub.com/', icon: 'web' },
+          { label: '@weareslowclub', href: 'https://www.instagram.com/weareslowclub', icon: 'instagram' }
         ]
       },
       {
         title: 'Catering para eventos',
         detail: 'De la comida se encarga Slow Food Experience, nuestro servicio de catering. Preparamos un menú pensado para la ocasión y para quienes se sientan a la mesa.',
-        links: [{ label: 'Instagram · @slowfoodexperience', href: 'https://www.instagram.com/slowfoodexperience' }]
+        links: [{ label: '@slowfoodexperience', href: 'https://www.instagram.com/slowfoodexperience', icon: 'instagram' }]
       },
       {
         title: 'Colaboraciones entre marcas y creadores',
         detail: 'Encontramos a los creadores que mejor encajan con tu marca por su estilo, su comunidad y la historia que quieres contar.',
-        links: [{ label: 'Encuentra creadores para tu marca', href: creatorsUrl + '#marcas' }]
+        links: [{ label: 'Encuentra creadores para tu marca', href: creatorsUrl + '#marcas', icon: 'creators' }]
       }
     ]
   },
@@ -51,7 +51,11 @@ const serviceGroups = [
       {
         title: 'Creación de proyectos tecnológicos',
         detail: 'Diseñamos y desarrollamos productos digitales. Un ejemplo es BZZST, una plataforma para gestionar los eventos, miembros y membresías de tu comunidad.',
-        links: [{ label: 'Conoce BZZST', href: 'https://bzzst.com/' }]
+        links: [{ label: 'Conoce BZZST', href: 'https://bzzst.com/', icon: 'web' }]
+      },
+      {
+        title: 'Automatización y optimización de procesos',
+        detail: 'Analizamos tareas y flujos de trabajo para conectar herramientas, automatizar pasos repetitivos y simplificar la operativa diaria.'
       }
     ]
   }
@@ -89,14 +93,13 @@ onMounted(() => {
       <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-x-5 gap-y-2 pb-3 text-sm sm:gap-x-8 sm:pb-0">
         <a href="#servicios" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Servicios</a>
         <a href="#clientes" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Clientes</a>
-        <a :href="creatorsUrl" class="ml-auto inline-flex min-h-11 items-center rounded-full border border-text px-4 hover:bg-text hover:text-bg sm:ml-0">Creators</a>
       </nav>
     </header>
     <main id="contenido">
       <section id="inicio" class="hero" data-enter aria-labelledby="agency-headline">
         <div class="wrap">
           <div class="hero-text">
-            <h1 id="agency-headline" data-enter-whole>Esta es la manera más gamberra de hacer las cosas.</h1>
+            <h1 id="agency-headline" data-enter-whole>Esta es la manera más <em>gamberra</em> de hacer las cosas.</h1>
             <a href="mailto:hola@lagamberra.xyz" class="btn agency-button">Cuéntanos tu proyecto</a>
           </div>
         </div>
@@ -112,7 +115,22 @@ onMounted(() => {
                 <div>
                   <p>{{ service.detail }}</p>
                   <div v-if="service.links" class="service-links">
-                    <a v-for="link in service.links" :key="link.href" :href="link.href">{{ link.label }}</a>
+                    <a v-for="link in service.links" :key="link.href" :href="link.href">
+                      <svg v-if="link.icon === 'instagram'" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                        <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7" />
+                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+                        <circle cx="17.6" cy="6.7" r="1" fill="currentColor" />
+                      </svg>
+                      <svg v-else-if="link.icon === 'web'" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7" />
+                        <path d="M3.8 12h16.4M12 3.5c2.3 2.3 3.4 5.1 3.4 8.5s-1.1 6.2-3.4 8.5C9.7 18.2 8.6 15.4 8.6 12s1.1-6.2 3.4-8.5Z" stroke="currentColor" stroke-width="1.5" />
+                      </svg>
+                      <svg v-else aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                        <circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7" />
+                        <path d="M3.5 19v-1.2a5.5 5.5 0 0 1 11 0V19h-11ZM16 5.2a3.2 3.2 0 0 1 0 6.2M17 14a4.8 4.8 0 0 1 3.5 4.6v.4H18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span>{{ link.label }}</span>
+                    </a>
                   </div>
                 </div>
               </li>
@@ -165,16 +183,34 @@ onMounted(() => {
   padding-block: clamp(3rem, 8vh, 7rem);
 }
 .hero h1 {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: none;
-  font-size: clamp(3.4rem, 11vw, 9.5rem);
+  max-width: 16ch;
+  margin-inline: auto;
+  font-size: clamp(3rem, 7.4vw, 7.25rem);
   font-weight: 700;
-  letter-spacing: -.065em;
-  line-height: .88;
+  letter-spacing: -.055em;
+  line-height: .98;
   text-wrap: balance;
   text-align: center;
+}
+.hero h1 em {
+  position: relative;
+  z-index: 0;
+  color: inherit;
+  font-style: italic;
+  white-space: nowrap;
+}
+.hero h1 em::after {
+  position: absolute;
+  z-index: -1;
+  right: -.04em;
+  bottom: .06em;
+  left: -.03em;
+  height: .17em;
+  border-radius: 55% 24% 48% 32%;
+  background: #f0d34f;
+  content: "";
+  opacity: .78;
+  transform: rotate(-1.4deg);
 }
 .hero-text { display: flex; flex-direction: column; align-items: center; gap: clamp(2rem, 6vh, 3.75rem); }
 .agency-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: .8rem 1.6rem; border-radius: 2rem; background: var(--ink); color: var(--bg); font-weight: 700; }
@@ -193,7 +229,7 @@ onMounted(() => {
 .contact-section .btn:focus-visible { outline-color: var(--ink); }
 @media (max-width: 639px) {
   .hero { min-height: calc(100svh - 129px); }
-  .hero h1 { font-size: clamp(2.5rem, 12vw, 5rem); }
+  .hero h1 { font-size: clamp(2.65rem, 10.8vw, 4.5rem); }
   .client-gallery { grid-template-columns: 1fr; }
   .client-gallery li, .client-gallery li:nth-child(-n+2) { grid-column: auto; }
   .client-link img { height: auto; aspect-ratio: 2 / 1; }
@@ -242,7 +278,8 @@ onMounted(() => {
 .service-list p { max-width: 52ch; color: #58544f; line-height: 1.55; }
 .service-list li > div { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
 .service-links { display: flex; flex-wrap: wrap; column-gap: .75rem; margin-top: auto; padding-top: .5rem; }
-.service-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .24em; }
+.service-links a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; text-decoration: underline; text-underline-offset: .24em; }
+.service-links svg { width: 1.05rem; height: 1.05rem; flex: none; }
 .service-links a:hover { text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .service-list li { transition: none; }
