@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import creatorsWordmark from "~/assets/images/logo-trans.png"
+
 const title = 'lagamberra — Agencia de contenido y redes sociales'
 const description = 'Creamos fotos y vídeos para tu marca, planificamos tus redes y cuidamos de tu comunidad.'
 const creatorsUrl = 'https://creators.lagamberra.xyz/'
@@ -16,10 +18,11 @@ const serviceGroups = [
     services: [
       {
         title: 'Creación de contenido',
+        icon: 'camera',
         detail: 'Del guion al último corte. Ideamos, grabamos y editamos fotos, reels y vídeos que cuentan lo que pasa dentro de tu marca.'
       },
-      { title: 'Community management', detail: 'Publicamos, respondemos y escuchamos. Cuidamos las conversaciones con tu comunidad con el mismo tono que usarías tú.' },
-      { title: 'Estrategia de redes', detail: 'Elegimos canales, definimos formatos y preparamos tu calendario editorial. Revisamos los resultados para decidir qué publicar después.' }
+      { title: 'Community management', icon: 'conversation', detail: 'Llevamos el día a día de tus redes: publicamos contenido, respondemos a mensajes y comentarios y atendemos las dudas de tus seguidores con la voz de tu marca.' },
+      { title: 'Estrategia de redes', icon: 'strategy', detail: 'Elegimos canales, definimos formatos y preparamos tu calendario editorial. Revisamos los resultados para decidir qué publicar después.' }
     ]
   },
   {
@@ -27,21 +30,41 @@ const serviceGroups = [
     services: [
       {
         title: 'Creación y gestión de comunidades',
-        detail: 'Creamos comunidades alrededor de intereses compartidos y cuidamos de quienes las forman. Así nació Slowclub, la comunidad de wellness que creamos desde lagamberra.',
-        links: [
-          { label: 'Conoce Slowclub', href: 'https://joinslowclub.com/', icon: 'web' },
-          { label: '@weareslowclub', href: 'https://www.instagram.com/weareslowclub', icon: 'instagram' }
-        ]
+        icon: 'community',
+        detail: 'Creamos comunidades para marcas. Si la tuya ya existe, organizamos sus encuentros y cuidamos la comunicación con sus miembros.',
+        feature: {
+          credit: 'Proyecto desarrollado por lagamberra',
+          name: 'Slowclub',
+          description: 'Nuestra comunidad de pilates y bienestar.',
+          logo: '/images/projects/slowclub-logo.webp',
+          website: 'https://joinslowclub.com/',
+          instagram: { label: '@weareslowclub', href: 'https://www.instagram.com/weareslowclub' }
+        }
       },
       {
         title: 'Catering para eventos',
-        detail: 'De la comida se encarga Slow Food Experience, nuestro servicio de catering. Preparamos un menú pensado para la ocasión y para quienes se sientan a la mesa.',
-        links: [{ label: '@slowfoodexperience', href: 'https://www.instagram.com/slowfoodexperience', icon: 'instagram' }]
+        icon: 'catering',
+        detail: 'Preparamos un menú pensado para la ocasión y para quienes se sientan a la mesa.',
+        feature: {
+          credit: 'Área de lagamberra',
+          name: 'Slow Food Experience',
+          description: 'Catering para eventos y encuentros.',
+          logo: '/images/projects/slowfood-logo.webp',
+          instagram: { label: '@slowfoodexperience', href: 'https://www.instagram.com/slowfoodexperience' }
+        }
       },
       {
         title: 'Colaboraciones entre marcas y creadores',
-        detail: 'Encontramos a los creadores que mejor encajan con tu marca por su estilo, su comunidad y la historia que quieres contar.',
-        links: [{ label: 'Encuentra creadores para tu marca', href: creatorsUrl + '#marcas', icon: 'creators' }]
+        icon: 'collaboration',
+        detail: 'Elegimos creadores por su estilo, su audiencia y la historia que tu marca quiere contar.',
+        feature: {
+          credit: 'Área de lagamberra',
+          name: 'lagamberra Creators',
+          wordmark: creatorsWordmark,
+          description: 'Nuestro equipo de campañas con creadores.',
+          website: creatorsUrl + '#marcas',
+          websiteLabel: 'Encuentra creadores para tu marca'
+        }
       }
     ]
   },
@@ -49,12 +72,20 @@ const serviceGroups = [
     title: 'Tecnología',
     services: [
       {
-        title: 'Creación de proyectos tecnológicos',
-        detail: 'Diseñamos y desarrollamos productos digitales. Un ejemplo es BZZST, una plataforma para gestionar los eventos, miembros y membresías de tu comunidad.',
-        links: [{ label: 'Conoce BZZST', href: 'https://bzzst.com/', icon: 'web' }]
+        title: 'Diseño y desarrollo de productos digitales',
+        icon: 'technology',
+        detail: 'Diseñamos y desarrollamos aplicaciones y plataformas digitales a medida. Definimos contigo qué necesita el proyecto, cómo se usará y qué funciones debe incluir.',
+        feature: {
+          credit: 'Proyecto desarrollado por lagamberra',
+          name: 'BZZST',
+          description: 'SaaS para comunidades que ya se reúnen en persona. Gestiona encuentros, inscripciones y membresías.',
+          logo: '/images/projects/bzzst-logo.svg',
+          website: 'https://bzzst.com/'
+        }
       },
       {
         title: 'Automatización y optimización de procesos',
+        icon: 'automation',
         detail: 'Analizamos tareas y flujos de trabajo para conectar herramientas, automatizar pasos repetitivos y simplificar la operativa diaria.'
       }
     ]
@@ -109,29 +140,80 @@ onMounted(() => {
           <h2 id="servicios-title">¿En qué podemos ayudarte?</h2>
           <div v-for="group in serviceGroups" :key="group.title" class="service-group">
             <h3>{{ group.title }}</h3>
-            <ul class="service-list">
+            <ul class="service-list" :class="{ 'service-list-featured': group.services.every(service => service.feature) }">
               <li v-for="service in group.services" :key="service.title">
-                <h4>{{ service.title }}</h4>
-                <div>
+                <div class="service-heading">
+                  <svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <template v-if="service.icon === 'camera'">
+                      <rect x="3" y="6.5" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />
+                      <path d="m8 6.5 1.2-2h5.6l1.2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      <circle cx="12" cy="13" r="3.2" stroke="currentColor" stroke-width="1.5" />
+                    </template>
+                    <template v-else-if="service.icon === 'conversation'">
+                      <path d="M4 5.5h16v11H9l-5 3v-14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                      <path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </template>
+                    <template v-else-if="service.icon === 'strategy'">
+                      <path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      <path d="m7 15 4-4 3 2 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </template>
+                    <template v-else-if="service.icon === 'community'">
+                      <circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4v.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </template>
+                    <template v-else-if="service.icon === 'catering'">
+                      <path d="M4 13h16a8 8 0 0 1-16 0ZM3 10h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M8 4v3M12 3v4M16 4v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </template>
+                    <template v-else-if="service.icon === 'collaboration'">
+                      <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5" />
+                      <circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M2.8 19v-1a5.2 5.2 0 0 1 10.4 0v1M14 15.5a4.2 4.2 0 0 1 7.2 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </template>
+                    <template v-else-if="service.icon === 'technology'">
+                      <rect x="3" y="4.5" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.5" />
+                      <path d="m8 10 2.5 2-2.5 2M13 14h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </template>
+                    <template v-else>
+                      <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M19 13.5a7.3 7.3 0 0 0 0-3l1.5-1.2-1.5-2.6-1.8.7a7.5 7.5 0 0 0-2.6-1.5L14.3 4h-3l-.4 1.9a7.5 7.5 0 0 0-2.6 1.5l-1.8-.7L5 9.3l1.5 1.2a7.3 7.3 0 0 0 0 3L5 14.7l1.5 2.6 1.8-.7a7.5 7.5 0 0 0 2.6 1.5l.4 1.9h3l.4-1.9a7.5 7.5 0 0 0 2.6-1.5l1.8.7 1.5-2.6L19 13.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                    </template>
+                  </svg>
+                  <h4>{{ service.title }}</h4>
+                </div>
+                <div class="service-body">
                   <p>{{ service.detail }}</p>
-                  <div v-if="service.links" class="service-links">
-                    <a v-for="link in service.links" :key="link.href" :href="link.href">
-                      <svg v-if="link.icon === 'instagram'" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                        <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7" />
-                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
-                        <circle cx="17.6" cy="6.7" r="1" fill="currentColor" />
-                      </svg>
-                      <svg v-else-if="link.icon === 'web'" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                        <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7" />
-                        <path d="M3.8 12h16.4M12 3.5c2.3 2.3 3.4 5.1 3.4 8.5s-1.1 6.2-3.4 8.5C9.7 18.2 8.6 15.4 8.6 12s1.1-6.2 3.4-8.5Z" stroke="currentColor" stroke-width="1.5" />
-                      </svg>
-                      <svg v-else aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                        <circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7" />
-                        <path d="M3.5 19v-1.2a5.5 5.5 0 0 1 11 0V19h-11ZM16 5.2a3.2 3.2 0 0 1 0 6.2M17 14a4.8 4.8 0 0 1 3.5 4.6v.4H18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      <span>{{ link.label }}</span>
-                    </a>
-                  </div>
+                  <section v-if="service.feature" class="service-project" :aria-label="service.feature.name">
+                    <div class="project-header" :class="{ 'project-header-wordmark': service.feature.wordmark }">
+                      <img v-if="service.feature.logo" :src="service.feature.logo" alt="" width="48" height="48" loading="lazy">
+                      <div>
+                        <span class="project-credit">{{ service.feature.credit }}</span>
+                        <h5>
+                          <img v-if="service.feature.wordmark" :src="service.feature.wordmark" :alt="service.feature.name" width="410" height="96" loading="lazy">
+                          <template v-else>{{ service.feature.name }}</template>
+                        </h5>
+                      </div>
+                    </div>
+                    <p>{{ service.feature.description }}</p>
+                    <div v-if="service.feature.website || service.feature.instagram" class="service-links project-link">
+                      <a v-if="service.feature.website" :href="service.feature.website">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <circle cx="12" cy="12" r="8.5" />
+                          <ellipse cx="12" cy="12" rx="3.5" ry="8.5" />
+                          <path d="M3.5 12h17" />
+                        </svg>
+                        {{ service.feature.websiteLabel || ('Conoce ' + service.feature.name) }}
+                      </a>
+                      <a v-if="service.feature.instagram" :href="service.feature.instagram.href">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                          <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                          <circle cx="12" cy="12" r="4" />
+                          <circle cx="17.6" cy="6.7" r="1" fill="currentColor" stroke="none" />
+                        </svg>
+                        {{ service.feature.instagram.label }}
+                      </a>
+                    </div>
+                  </section>
                 </div>
               </li>
             </ul>
@@ -318,21 +400,83 @@ onMounted(() => {
   background-color: #fbf8f2;
   transform: translateY(-2px);
 }
+.service-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .65rem;
+  width: 100%;
+  margin-bottom: 1rem;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+}
+.service-icon {
+  width: 1.2em;
+  height: 1.2em;
+  padding: .18em;
+  border-radius: 50%;
+  background: #eae4da;
+  color: var(--ink);
+}
 .service-list h4 {
-  max-width: 22ch;
-  margin-bottom: .65rem;
-  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  margin-bottom: 0;
+  font-size: inherit;
   font-weight: 700;
   letter-spacing: -.035em;
-  line-height: 1.15;
+  line-height: 1.2;
   text-wrap: balance;
 }
 .service-list p { max-width: 52ch; color: #58544f; line-height: 1.55; }
-.service-list li > div { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
-.service-links { display: flex; flex-wrap: wrap; column-gap: .75rem; margin-top: auto; padding-top: .5rem; }
-.service-links a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; text-decoration: underline; text-underline-offset: .24em; }
+.service-body { display: flex; flex: 1; width: 100%; flex-direction: column; }
+.service-project {
+  display: grid;
+  gap: .65rem;
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 2vw, 1.25rem);
+  border-radius: .8rem;
+  background: #ede8e0;
+}
+.project-header {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: center;
+  gap: .85rem;
+}
+.project-header img {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  border-radius: .45rem;
+}
+.project-header-wordmark { grid-template-columns: minmax(0, 1fr); }
+.project-header-wordmark img { width: min(100%, 10rem); height: auto; margin-top: .4rem; border-radius: 0; }
+.project-credit { display: block; font-size: .75rem; color: #58544f; }
+.service-project h5 { margin: .15rem 0 0; font-size: 1.25rem; line-height: 1.15; font-weight: 700; }
+.service-project p { font-size: .9rem; }
+.service-links { display: flex; flex-wrap: wrap; column-gap: 1rem; margin-top: auto; padding-top: 1rem; }
+.service-links.project-link { align-items: center; gap: 0 1rem; margin: 0; padding: 0; }
+.service-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .9rem; text-decoration: underline; text-decoration-color: #aaa399; text-underline-offset: .25em; }
 .service-links svg { width: 1.05rem; height: 1.05rem; flex: none; }
 .service-links a:hover { text-decoration-thickness: 2px; }
+/* Each row of cards shares the space its longest title and description need. */
+@supports (grid-template-rows: subgrid) {
+  .service-list-featured > li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-items: stretch;
+  }
+  .service-list-featured .service-body { display: contents; }
+  .service-list-featured .service-heading,
+  .service-list-featured .service-project { margin: 0; }
+}
+.service-list-featured .service-project { grid-template-rows: auto 1fr auto; }
+.service-list-featured .project-header { min-height: 3.25rem; }
+.service-list-featured .project-header-wordmark img {
+  max-height: 2rem;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+}
 @media (prefers-reduced-motion: reduce) {
   .service-list li { transition: none; }
   .hero::before { animation: none; }
