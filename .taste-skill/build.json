@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://localhost:3431/",
+ "root": null,
+ "kind": "service",
+ "category": "contenido",
+ "primary": "Hablemos",
+ "rounds": 3,
+ "start": "2026-12-10T09:45:55.482Z",
+ "by": "gate.mjs --start"
+}

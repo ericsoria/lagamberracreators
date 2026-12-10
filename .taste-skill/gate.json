@@ -1,0 +1,862 @@
+{
+ "start": "2026-12-10T09:45:55.482Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 0,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-10T09:52:41.727Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 21,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://localhost:3431/",
+  "root": null,
+  "kind": "service",
+  "category": "contenido",
+  "primary": "Hablemos",
+  "rounds": 3,
+  "start": "2026-12-10T09:45:55.482Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "66839e0e0681c4ea:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "66839e0e0681c4ea",
+ "page": "http://localhost:3431/",
+ "found": {
+  "fails": [
+   {
+    "check": "nav",
+    "where": "div:nth-of-type(1) > div.agency > header.wrap.grid",
+    "msg": "the nav has no bar, and its pieces sit past the content's edges (51-1360px against 80-1360px)",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav"
+    ],
+    "wheres": [
+     "div:nth-of-type(1) > div.agency > header.wrap.grid"
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#inicio \"Contenido y redes para marcas.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#inicio \"Contenido y redes para marcas.\""
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "3 button styles on the page: pill, outline #111111 x1 (\"Creators\"); pill, fill #181715 x1 (\"Cuéntanos tu proyecto\"); pill, fill #faf6ef x1 (\"Hablemos\")",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "copy-fact",
+    "where": "h1#agency-headline \"Contenido y redes para marcas.\"",
+    "msg": "the first screen holds no number, price, date, place, platform or genre",
+    "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-fact"
+    ],
+    "wheres": [
+     "h1#agency-headline \"Contenido y redes para marcas.\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#servicios-title \"Servicios\"",
+    "msg": "\"Servicios\" names no product, part, place or section (5 headings like it; at most one brand line per page) (and 4 more like it: \"Comunidades y experienci\", \"Tecnología\", \"Algunos de nuestros clie\", \"¿Qué necesitas resolver?\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#servicios-title \"Servicios\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "section#servicios > div.wrap > div.border-t.py-6:nth-of-type(1) > h3.mb-3.text-lg \"Contenido y redes\"",
+    "msg": "a caption, label or muted line in #6f6a63 on #efeae2 reads 4.48:1 (needs 4.5:1); 3 like it, like \"Comunidades y experien\", \"Tecnología\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "section#servicios > div.wrap > div.border-t.py-6:nth-of-type(1) > h3.mb-3.text-lg \"Contenido y redes\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.min-w-0.divide-y > details:nth-of-type(1) > div.pb-5.leading-relaxed > p \"Del guion al último corte. Ideamos, grab\"",
+    "msg": "body text in #6f6a63 on #efeae2 reads 4.48:1 (needs 7:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.min-w-0.divide-y > details:nth-of-type(1) > div.pb-5.leading-relaxed > p \"Del guion al último corte. Ideamos, grab\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.border-t.py-6:nth-of-type(1) > div.min-w-0.divide-y > details:nth-of-type(1) > summary.service-summary.flex \"Creación de contenido\"",
+    "msg": "Tab stop 7, summary \"Creación de contenido\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.border-t.py-6:nth-of-type(1) > div.min-w-0.divide-y > details:nth-of-type(1) > summary.service-summary.flex \"Creación de contenido\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\"",
+    "msg": "the section is 108px tall (0.1 screens), 792px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#servicios \"ServiciosContenido y redesCreación de co\"",
+    "msg": "the section is 933px tall (1 screens), 33px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#servicios \"ServiciosContenido y redesCreación de co\"",
+     "#servicios section.agency-section \"ServiciosContenido y redesCreaci\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#inicio \"Contenido y redes para marcas.Creamos fo\"",
+    "msg": "the section starts at 72px, 72px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-short"
+    ],
+    "wheres": [
+     "section#inicio \"Contenido y redes para marcas.Creamos fo\"",
+     "#inicio section.hero.is-still \"Contenido y redes para marcas.Cr\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#clientes \"Algunos de nuestros clientesKioskoBoxFie\"",
+    "msg": "the section starts at 1833px, 33px below the screen grid (2 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#clientes \"Algunos de nuestros clientesKioskoBoxFie\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#contacto \"¿Qué necesitas resolver?Cuéntanos qué te\"",
+    "msg": "the section starts at 2733px, 33px below the screen grid (3 x 900px): sections start on whole screens (and 1 more like it: \"hola@lagamberra.xyz\") (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#contacto \"¿Qué necesitas resolver?Cuéntanos qué te\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\"",
+    "msg": "the screen at scroll 2841px (the top of section 5) shows 108px of section 5 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#servicios \"ServiciosContenido y redesCreación de co\"",
+    "msg": "the screen at scroll 72px (the top of section 1) shows 72px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#servicios \"ServiciosContenido y redesCreación de co\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div:nth-of-type(1) \"Saltar al contenidoServiciosClientesCrea\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div:nth-of-type(1) \"Saltar al contenidoServiciosClientesCrea\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#inicio > div.wrap \"Contenido y redes para marcas.Creamos fo\"",
+    "msg": "the hero's .wrap holds 2 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#inicio > div.wrap \"Contenido y redes para marcas.Creamos fo\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\"",
+    "msg": "the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 0 .wrap) (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.min-w-0.divide-y > details:nth-of-type(1) > div.pb-5.leading-relaxed > p \"Del guion al último corte. Ideamos, grab\"",
+    "msg": "1 text block starts on a left line at x 533, 453px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.min-w-0.divide-y > details:nth-of-type(1) > div.pb-5.leading-relaxed > p \"Del guion al último corte. Ideamos, grab\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#clientes section.agency-section.client-section \"Algunos de nuestros clientesKios\"",
+    "msg": "framed, 40px of #servicios section.agency-section \"ServiciosContenido y redesCreaci\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#clientes section.agency-section.client-section \"Algunos de nuestros clientesKios\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "#inicio section.hero.is-still \"Contenido y redes para marcas.Cr\"",
+    "msg": "starts at y 72, not under the nav",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "#inicio section.hero.is-still \"Contenido y redes para marcas.Cr\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "text-only",
+    "where": "section#servicios \"Servicios\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "div.agency > header.wrap.grid > nav.flex.flex-wrap > a.ml-auto.inline-flex \"Creators\"",
+    "msg": "\"Creators\" does not start with a verb (book, buy, try, start, get, see...) (and 2 more like it: \"Cuéntanos tu proyecto\", \"Hablemos\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "section#inicio > div.wrap > div.hero-foot > a.btn.agency-button \"Cuéntanos tu proyecto\"",
+    "msg": "2 labels for one target mailto:hola@lagamberra.xyz: \"Cuéntanos tu proyecto\", \"Hablemos\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Hablemos\" does not read word for word the same in the nav or hero",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "ul.client-gallery > li:nth-of-type(3) > a.card.m-zoom > img \"la-buena-muerte.jpg\"",
+    "msg": "5 photographs in more than one look: saturation from 0.18 to 0.80; warm and cool photographs mixed (b* -11 to +34); the odd one out is la-buena-muerte.jpg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "section#inicio > div.wrap > div.hero-foot > a.btn.agency-button \"Cuéntanos tu proyecto\"",
+    "msg": "stands 538px across from the nearest text of its block (\"Creamos fotos y vídeos para tu\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "section#contacto > div.wrap > a.btn.agency-button \"Hablemos\"",
+    "msg": "stands 247px down from the nearest text of its block (\"¿Qué necesitas resolver?\") (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "div.agency > footer.wrap.flex > span.relative.block > img.absolute.max-w-none \"lagamberra-agencia.C8LCZjJM.png\"",
+    "msg": "the photograph lagamberra-agencia.C8LCZjJM.png is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks theme-color: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "div:nth-of-type(1) > div.agency > header.wrap.grid > a.inline-flex.min-h-11",
+    "msg": "the nav is lopsided: its first item starts 22px outside the content's edge (20px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#contacto > div.wrap > p.mo-wh__text \"Cuéntanos qué te está dando trabajo o qu\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 78,
+   "layout": 13
+  }
+ },
+ "open": [
+  {
+   "check": "nav",
+   "where": "div:nth-of-type(1) > div.agency > header.wrap.grid",
+   "msg": "the nav has no bar, and its pieces sit past the content's edges (51-1360px against 80-1360px)",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav"
+   ],
+   "wheres": [
+    "div:nth-of-type(1) > div.agency > header.wrap.grid"
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#inicio \"Contenido y redes para marcas.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#inicio \"Contenido y redes para marcas.\""
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(the page)",
+   "msg": "3 button styles on the page: pill, outline #111111 x1 (\"Creators\"); pill, fill #181715 x1 (\"Cuéntanos tu proyecto\"); pill, fill #faf6ef x1 (\"Hablemos\")",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "copy-fact",
+   "where": "h1#agency-headline \"Contenido y redes para marcas.\"",
+   "msg": "the first screen holds no number, price, date, place, platform or genre",
+   "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-fact"
+   ],
+   "wheres": [
+    "h1#agency-headline \"Contenido y redes para marcas.\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "h2#servicios-title \"Servicios\"",
+   "msg": "\"Servicios\" names no product, part, place or section (5 headings like it; at most one brand line per page) (and 4 more like it: \"Comunidades y experienci\", \"Tecnología\", \"Algunos de nuestros clie\", \"¿Qué necesitas resolver?\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#servicios-title \"Servicios\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "section#servicios > div.wrap > div.border-t.py-6:nth-of-type(1) > h3.mb-3.text-lg \"Contenido y redes\"",
+   "msg": "a caption, label or muted line in #6f6a63 on #efeae2 reads 4.48:1 (needs 4.5:1); 3 like it, like \"Comunidades y experien\", \"Tecnología\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "section#servicios > div.wrap > div.border-t.py-6:nth-of-type(1) > h3.mb-3.text-lg \"Contenido y redes\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.min-w-0.divide-y > details:nth-of-type(1) > div.pb-5.leading-relaxed > p \"Del guion al último corte. Ideamos, grab\"",
+   "msg": "body text in #6f6a63 on #efeae2 reads 4.48:1 (needs 7:1)",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.min-w-0.divide-y > details:nth-of-type(1) > div.pb-5.leading-relaxed > p \"Del guion al último corte. Ideamos, grab\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.border-t.py-6:nth-of-type(1) > div.min-w-0.divide-y > details:nth-of-type(1) > summary.service-summary.flex \"Creación de contenido\"",
+   "msg": "Tab stop 7, summary \"Creación de contenido\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.border-t.py-6:nth-of-type(1) > div.min-w-0.divide-y > details:nth-of-type(1) > summary.service-summary.flex \"Creación de contenido\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\"",
+   "msg": "the section is 108px tall (0.1 screens), 792px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#servicios \"ServiciosContenido y redesCreación de co\"",
+   "msg": "the section is 933px tall (1 screens), 33px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#servicios \"ServiciosContenido y redesCreación de co\"",
+    "#servicios section.agency-section \"ServiciosContenido y redesCreaci\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#inicio \"Contenido y redes para marcas.Creamos fo\"",
+   "msg": "the section starts at 72px, 72px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-short"
+   ],
+   "wheres": [
+    "section#inicio \"Contenido y redes para marcas.Creamos fo\"",
+    "#inicio section.hero.is-still \"Contenido y redes para marcas.Cr\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#clientes \"Algunos de nuestros clientesKioskoBoxFie\"",
+   "msg": "the section starts at 1833px, 33px below the screen grid (2 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#clientes \"Algunos de nuestros clientesKioskoBoxFie\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#contacto \"¿Qué necesitas resolver?Cuéntanos qué te\"",
+   "msg": "the section starts at 2733px, 33px below the screen grid (3 x 900px): sections start on whole screens (and 1 more like it: \"hola@lagamberra.xyz\") (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#contacto \"¿Qué necesitas resolver?Cuéntanos qué te\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\"",
+   "msg": "the screen at scroll 2841px (the top of section 5) shows 108px of section 5 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#servicios \"ServiciosContenido y redesCreación de co\"",
+   "msg": "the screen at scroll 72px (the top of section 1) shows 72px of section 2 beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#servicios \"ServiciosContenido y redesCreación de co\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div:nth-of-type(1) \"Saltar al contenidoServiciosClientesCrea\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div:nth-of-type(1) \"Saltar al contenidoServiciosClientesCrea\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#inicio > div.wrap \"Contenido y redes para marcas.Creamos fo\"",
+   "msg": "the hero's .wrap holds 2 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#inicio > div.wrap \"Contenido y redes para marcas.Creamos fo\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\"",
+   "msg": "the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 0 .wrap) (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div:nth-of-type(1) > div.agency > footer.wrap.flex \"hola@lagamberra.xyz\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.min-w-0.divide-y > details:nth-of-type(1) > div.pb-5.leading-relaxed > p \"Del guion al último corte. Ideamos, grab\"",
+   "msg": "1 text block starts on a left line at x 533, 453px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.min-w-0.divide-y > details:nth-of-type(1) > div.pb-5.leading-relaxed > p \"Del guion al último corte. Ideamos, grab\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#clientes section.agency-section.client-section \"Algunos de nuestros clientesKios\"",
+   "msg": "framed, 40px of #servicios section.agency-section \"ServiciosContenido y redesCreaci\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#clientes section.agency-section.client-section \"Algunos de nuestros clientesKios\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "#inicio section.hero.is-still \"Contenido y redes para marcas.Cr\"",
+   "msg": "starts at y 72, not under the nav",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "#inicio section.hero.is-still \"Contenido y redes para marcas.Cr\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 11,
+ "at": "2026-12-10T09:52:41.728Z"
+}

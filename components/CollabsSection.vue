@@ -1,46 +1,5 @@
 <script setup lang="ts">
-const collabs = [
-  {
-    poster: "https://static.lagamberra.xyz/public/landing/pro-pilates-thumb.jpg",
-    video: "https://static.lagamberra.xyz/public/landing/pro-pilates.mp4",
-    label: "Reel",
-    platform: "instagram.com/",
-    brand: "@propilates.bcn",
-    creator: "@iwesmendieta",
-    collaborationUrl: "https://www.instagram.com/p/DYjVptPtQ7O/",
-    alt: "Colaboración entre Pro Pilates e Iwes Mendieta"
-  },
-  {
-    poster: "https://static.lagamberra.xyz/public/landing/eva-666-thumb.jpg",
-    video: "https://static.lagamberra.xyz/public/landing/eva-666.mp4",
-    label: "Reel",
-    platform: "instagram.com/",
-    brand: "@666.labuenamuerte",
-    creator: "@evaevaristax",
-    collaborationUrl: "https://www.instagram.com/p/DMsYFSgixa1/",
-    alt: "Colaboración entre 666 La Buena Muerte y Eva Evarista"
-  },
-  {
-    poster: "https://static.lagamberra.xyz/public/landing/kiosko-thumb.jpg",
-    video: "https://static.lagamberra.xyz/public/landing/kiosko.mp4",
-    label: "Reel",
-    platform: "instagram.com/",
-    brand: "@kioskobox",
-    creator: "@rachel9___",
-    collaborationUrl: "https://www.instagram.com/p/CxyKKs4ogtb/",
-    alt: "Colaboración entre Rachel9 y Kioskobox"
-  },
-  {
-    poster: "https://static.lagamberra.xyz/public/landing/iwes-movanna-thumb.jpg",
-    video: "https://static.lagamberra.xyz/public/landing/iwes-movanna.mp4",
-    label: "Reel",
-    platform: "instagram.com/",
-    brand: "@movanastudio",
-    creator: "@iwesmendieta",
-    collaborationUrl: "https://www.instagram.com/reel/DShXRn0DGhu/",
-    alt: "Colaboración entre Iwes Mendieta y Movana Studio."
-  }
-]
+import { collabs } from '~/data/collabs'
 
 const mediaUrl = (path: string, folder: "images" | "videos") => {
   if (path.startsWith("http") || path.startsWith("/")) {
