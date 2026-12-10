@@ -3,11 +3,11 @@ const title = 'lagamberra — Agencia de contenido y redes sociales'
 const description = 'Creamos fotos y vídeos para tu marca, planificamos tus redes y cuidamos de tu comunidad.'
 const creatorsUrl = 'https://creators.lagamberra.xyz/'
 const clients = [
-  { name: 'KioskoBox', url: 'https://kioskobox.com/', photo: '/images/clients/kioskobox.jpg' },
-  { name: 'Fiesta & Bullshit', url: 'https://www.fiestaybullshit.com/', photo: '/images/clients/fiesta.jpg' },
-  { name: 'La Buena Muerte', url: 'https://www.labuenamuerte.es/', photo: '/images/clients/la-buena-muerte.jpg' },
-  { name: 'OD Hotels', url: 'https://www.od-hotels.com/', photo: '/images/clients/od-hotels.jpg' },
-  { name: 'Ryans', url: 'https://www.ryans.es/es/', photo: '/images/clients/ryans.jpg' }
+  { name: 'KioskoBox', url: 'https://kioskobox.com/', instagram: 'https://www.instagram.com/kioskobox/', photo: '/images/clients/kioskobox.jpg' },
+  { name: 'Fiesta & Bullshit', url: 'https://www.fiestaybullshit.com/', instagram: 'https://www.instagram.com/fiestaybullst/', photo: '/images/clients/fiesta.jpg' },
+  { name: 'La Buena Muerte', url: 'https://www.labuenamuerte.es/', instagram: 'https://www.instagram.com/666.labuenamuerte/', photo: '/images/clients/la-buena-muerte.jpg' },
+  { name: 'OD Hotels', url: 'https://www.od-hotels.com/', instagram: 'https://www.instagram.com/odhotels/', photo: '/images/clients/od-hotels.jpg' },
+  { name: 'Ryans', url: 'https://www.ryans.es/es/', instagram: 'https://www.instagram.com/ryanshotels/', photo: '/images/clients/ryans.jpg' }
 ]
 
 const serviceGroups = [
@@ -86,12 +86,12 @@ onMounted(() => {
 <template>
   <div class="agency">
     <a class="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-4 focus:z-50 focus:rounded-full focus:bg-text focus:px-5 focus:py-3 focus:text-bg" href="#contenido">Saltar al contenido</a>
-    <header class="wrap grid items-center gap-y-2 border-b border-line pt-5 sm:flex sm:min-h-[72px] sm:justify-between sm:gap-6 sm:py-0">
-      <a href="/" aria-label="lagamberra, inicio" class="inline-flex min-h-11 w-36 items-center sm:w-48">
+    <header class="wrap agency-header grid items-center gap-y-2 pt-5 sm:flex sm:min-h-[72px] sm:justify-between sm:gap-6 sm:py-0">
+      <a href="/" aria-label="lagamberra, inicio" class="agency-logo-link inline-flex min-h-11 w-36 items-center justify-self-center sm:w-48 sm:justify-self-auto">
         <AgencyLogo class="w-full" />
       </a>
-      <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-x-5 gap-y-2 pb-3 text-sm sm:gap-x-8 sm:pb-0">
-        <a href="#servicios" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Servicios</a>
+      <nav aria-label="Navegación principal" class="agency-nav flex w-full flex-nowrap items-center justify-between gap-4 pb-3 text-sm sm:w-auto sm:justify-start sm:gap-x-8 sm:pb-0">
+        <a href="#servicios" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline"><span class="sm:hidden">Servicios</span><span class="hidden sm:inline">En qué podemos ayudarte</span></a>
         <a href="#clientes" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Clientes</a>
       </nav>
     </header>
@@ -100,13 +100,13 @@ onMounted(() => {
         <div class="wrap">
           <div class="hero-text">
             <h1 id="agency-headline" data-enter-whole>Esta es la manera más <em>gamberra</em> de hacer las cosas.</h1>
-            <a href="mailto:hola@lagamberra.xyz" class="btn agency-button">Cuéntanos tu proyecto</a>
+            <a href="mailto:hola@lagamberra.xyz" class="btn agency-button agency-hero-cta">Cuéntanos tu proyecto</a>
           </div>
         </div>
       </section>
       <section id="servicios" aria-labelledby="servicios-title" class="agency-section">
         <div class="wrap">
-          <h2 id="servicios-title">Servicios</h2>
+          <h2 id="servicios-title">¿En qué podemos ayudarte?</h2>
           <div v-for="group in serviceGroups" :key="group.title" class="service-group">
             <h3>{{ group.title }}</h3>
             <ul class="service-list">
@@ -142,10 +142,17 @@ onMounted(() => {
         <div class="wrap">
           <h2 id="clientes-title" class="text-4xl font-bold tracking-tight sm:text-5xl">Algunos de nuestros clientes</h2>
           <ul class="client-gallery">
-            <li v-for="client in clients" :key="client.url">
+            <li v-for="client in clients" :key="client.url" class="client-card">
               <a :href="client.url" class="card m-zoom client-link" :aria-label="`Visitar la web de ${client.name}`">
                 <img :src="client.photo" alt="" width="720" height="540" loading="lazy" decoding="async">
-                <span>{{ client.name }}</span>
+                <span class="client-name">{{ client.name }}</span>
+              </a>
+              <a :href="client.instagram" class="client-social" :aria-label="`Instagram de ${client.name}`" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7" />
+                  <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+                  <circle cx="17.6" cy="6.7" r="1" fill="currentColor" />
+                </svg>
               </a>
             </li>
           </ul>
@@ -177,10 +184,27 @@ onMounted(() => {
 }
 .wrap { width: min(calc(100% - 2 * var(--edge)), 80rem); margin-inline: auto; }
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-items: center;
   min-height: calc(100svh - 72px);
   padding-block: clamp(3rem, 8vh, 7rem);
+  background-color: #f3efe7;
+  overflow: hidden;
+}
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: -20%;
+  background: radial-gradient(ellipse at 68% 48%, rgb(230 210 151 / 24%), transparent 48%);
+  content: "";
+  pointer-events: none;
+  animation: hero-light-drift 18s ease-in-out infinite alternate;
+}
+@keyframes hero-light-drift {
+  from { transform: translate3d(1%, -1%, 0) scale(1); }
+  to { transform: translate3d(-2%, 1.5%, 0) scale(1.04); }
 }
 .hero h1 {
   max-width: 16ch;
@@ -195,9 +219,20 @@ onMounted(() => {
 .hero h1 em {
   position: relative;
   z-index: 0;
+  display: inline-block;
   color: inherit;
   font-style: italic;
   white-space: nowrap;
+  transform-origin: 50% 85%;
+  animation: hero-word-settle 720ms cubic-bezier(.2, .8, .2, 1) 140ms both, hero-type-breathe 7s ease-in-out 1.4s infinite;
+}
+@keyframes hero-word-settle {
+  from { opacity: .35; transform: translateY(.12em) rotate(-3deg) scale(.94); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+@keyframes hero-type-breathe {
+  0%, 72%, 100% { letter-spacing: -.055em; }
+  84% { letter-spacing: -.025em; }
 }
 .hero h1 em::after {
   position: absolute;
@@ -211,18 +246,34 @@ onMounted(() => {
   content: "";
   opacity: .78;
   transform: rotate(-1.4deg);
+  clip-path: inset(0 100% 0 0);
+  animation: marker-sweep 850ms cubic-bezier(.22, 1, .36, 1) 480ms both;
+}
+@keyframes marker-sweep {
+  to { clip-path: inset(0); }
 }
 .hero-text { display: flex; flex-direction: column; align-items: center; gap: clamp(2rem, 6vh, 3.75rem); }
 .agency-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: .8rem 1.6rem; border-radius: 2rem; background: var(--ink); color: var(--bg); font-weight: 700; }
+.agency-hero-cta { position: relative; isolation: isolate; }
+.agency-hero-cta::after { position: absolute; z-index: -1; inset: -2px; border: 1.5px solid #d6b92f; border-radius: inherit; content: ""; opacity: 0; pointer-events: none; animation: cta-border-pulse .8s ease-out infinite; }
+@keyframes cta-border-pulse {
+  0%, 10% { opacity: .72; transform: scale(1); box-shadow: 0 0 0 0 rgb(214 185 47 / 24%); }
+  76%, 100% { opacity: 0; transform: scale(1.09); box-shadow: 0 0 0 4px rgb(214 185 47 / 0%); }
+}
 .agency-section, .contact-section { min-height: 100svh; display: grid; align-content: center; padding-block: clamp(3rem, 6vh, 5rem); }
 #servicios { background: #efeae2; }
 #servicios h2, #clientes h2 { font-size: clamp(2.3rem, 4.2vw, 4.2rem); line-height: 1; }
 .client-gallery { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(.5rem, 1vw, 1rem); margin-top: 2rem; }
 .client-gallery li { grid-column: span 2; }
 .client-gallery li:nth-child(-n+2) { grid-column: span 3; }
+.client-card { position: relative; }
 .client-link { display: block; position: relative; overflow: hidden; border-radius: 1rem; background: #ebe3d7; }
 .client-link img { width: 100%; height: clamp(10rem, 27vh, 18rem); object-fit: cover; }
-.client-link span { position: absolute; bottom: .75rem; left: .75rem; background: var(--bg); color: var(--ink); padding: .35rem .65rem; font-weight: bold; }
+.client-name { position: absolute; bottom: .75rem; left: .75rem; border-radius: 9999px; background: var(--bg); color: var(--ink); padding: .45rem .8rem; font-weight: bold; }
+.client-social { position: absolute; top: .75rem; right: .75rem; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgb(36 35 31 / 12%); border-radius: 50%; background: var(--bg); color: var(--ink); transition: transform 180ms ease, background 180ms ease; }
+.client-social svg { width: 1.25rem; height: 1.25rem; }
+.client-social:hover { transform: translateY(-2px); background: #fff; }
+.client-social:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .contact-section { --bg: #24231f; --ink: #faf6ef; --accent: #fff; background: var(--bg); color: var(--ink); }
 .contact-section h2 { font-size: clamp(2.5rem, 6.8vw, 6rem); font-weight: bold; line-height: 1; letter-spacing: -.04em; max-width: 18ch; }
 .contact-section .mo-wh__text { max-width: 39ch; margin-block: 1.75rem 2rem; font-size: clamp(1.25rem,2.4vw,2.2rem); line-height: 1.35; }
@@ -260,10 +311,11 @@ onMounted(() => {
   border: 1px solid #ded8cf;
   border-radius: 1rem;
   background: #f7f3ed;
-  transition: border-color 160ms ease, transform 160ms ease;
+  transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
 }
 .service-list li:hover {
   border-color: #aaa399;
+  background-color: #fbf8f2;
   transform: translateY(-2px);
 }
 .service-list h4 {
@@ -283,5 +335,12 @@ onMounted(() => {
 .service-links a:hover { text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .service-list li { transition: none; }
+  .hero::before { animation: none; }
+  .hero h1 em::after {
+    clip-path: none;
+    animation: none;
+  }
+  .hero h1 em { animation: none; }
+  .agency-hero-cta::after { animation: none; }
 }
 </style>
